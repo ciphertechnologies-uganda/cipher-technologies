@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#050914">
+<link rel="icon" type="image/jpeg" href="images/cipher-logo.jpg">
 
 <title>Cipher Technologies | Building Tomorrow's Technology Today</title>
 
@@ -758,6 +759,154 @@ button,input,select,textarea { font:inherit; }
   gap:13px;
 }
 
+/* PHASE 1: CONVERSION IMPROVEMENTS */
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  width:100%;
+  padding:14px 15px;
+  color:var(--white);
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:7px;
+  outline:none;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px #168cff22;
+}
+
+.contact-form select option {
+  background:var(--panel);
+  color:var(--white);
+}
+
+.form-note {
+  color:var(--muted);
+  font-size:11px;
+}
+
+.faq-cta {
+  max-width:800px;
+  margin:28px auto 0;
+  text-align:center;
+}
+
+.consult-float {
+  position:fixed;
+  left:18px;
+  bottom:20px;
+  z-index:999;
+  padding:12px 16px;
+  border-radius:7px;
+  background:#0875ed;
+  color:white;
+  font-size:12px;
+  font-weight:800;
+  box-shadow:0 5px 20px #0005;
+}
+
+@media(max-width:600px) {
+  .consult-float {
+    left:10px;
+    bottom:75px;
+    font-size:11px;
+    padding:10px 12px;
+  }
+}
+
+
+/* CIPHER PROJECT COST ESTIMATOR */
+.estimator-layout {
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:25px;
+  max-width:1050px;
+  margin:35px auto 0;
+  align-items:start;
+}
+.estimator-panel,.estimator-result {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:25px;
+}
+.estimator-panel > label:not(.estimate-option) {
+  display:block;
+  margin:16px 0 7px;
+  font-size:13px;
+  font-weight:700;
+}
+.estimator-panel select {
+  width:100%;
+  padding:13px;
+  color:var(--white);
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-radius:7px;
+}
+.estimator-panel h3 { margin:25px 0 5px; }
+.estimator-hint {
+  color:var(--muted);
+  font-size:12px;
+  margin:8px 0 16px;
+}
+.estimate-option {
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  padding:14px 0;
+  border-bottom:1px solid var(--border);
+  cursor:pointer;
+}
+.estimate-option input {
+  width:18px;
+  height:18px;
+  margin-top:4px;
+  accent-color:var(--blue);
+  flex-shrink:0;
+}
+.estimate-option span { display:grid; gap:3px; }
+.estimate-option strong { font-size:13px; }
+.estimate-option small { color:var(--muted); font-size:11px; }
+.estimator-result {
+  position:sticky;
+  top:100px;
+  background:linear-gradient(145deg,#10233d,var(--panel));
+}
+.estimate-price {
+  font-size:clamp(23px,3vw,34px);
+  line-height:1.3;
+  font-weight:900;
+  color:var(--cyan);
+  margin:15px 0;
+}
+.estimator-result p { font-size:13px; }
+.estimate-divider {
+  height:1px;
+  background:var(--border);
+  margin:22px 0;
+}
+.estimate-whatsapp {
+  display:block;
+  width:100%;
+  margin-top:12px;
+  cursor:pointer;
+}
+.estimate-disclaimer {
+  color:var(--muted);
+  font-size:10px !important;
+  margin-top:15px;
+}
+@media(max-width:750px) {
+  .estimator-layout { grid-template-columns:1fr; }
+  .estimator-result { position:static; }
+}
+
 /* CTA AND FOOTER */
 
 .cta {
@@ -825,22 +974,68 @@ button,input,select,textarea { font:inherit; }
 @media(max-width:650px) {
   .container { width:90%; }
 
-  .menu-btn { display:block; }
+  .navbar {
+    position:relative;
+    min-height:75px;
+  }
+
+  .logo img {
+    display:block;
+    max-width:165px;
+    max-height:55px;
+    width:auto;
+    height:auto;
+  }
+
+  .menu-btn {
+    display:block;
+    flex-shrink:0;
+    cursor:pointer;
+    font-size:30px;
+    line-height:1;
+    padding:8px;
+    color:var(--white);
+  }
 
   .nav-links {
     display:none;
     position:absolute;
-    top:75px;
-    left:0;
-    width:100%;
+    top:100%;
+    left:50%;
+    transform:translateX(-50%);
+    width:100vw;
+    max-height:calc(100dvh - 75px);
+    overflow-y:auto;
     background:#081120;
-    padding:25px;
+    padding:14px 5%;
     flex-direction:column;
     align-items:stretch;
+    gap:0;
     border-bottom:1px solid var(--border);
+    box-shadow:0 14px 25px rgba(0,0,0,.35);
+    z-index:1001;
   }
 
   .nav-links.open { display:flex; }
+
+  .nav-links a {
+    display:block;
+    width:100%;
+    padding:12px 8px;
+    font-size:15px;
+    border-bottom:1px solid var(--border);
+  }
+
+  .nav-links .nav-btn {
+    text-align:center;
+    margin:10px 0;
+  }
+
+  .nav-links .theme-toggle {
+    width:100%;
+    text-align:left;
+    margin:8px 0;
+  }
 
   .hero {
     grid-template-columns:1fr;
@@ -1088,6 +1283,51 @@ body.light-theme .footer a {
 }
 
 
+
+/* CIPHER LEADERSHIP LAYOUT FIX */
+.founder-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+  width: 100%;
+  max-width: 850px;
+  margin: 30px auto;
+  gap: 30px;
+  align-items: stretch;
+  box-sizing: border-box;
+}
+
+.founder-layout > * {
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.founder-card {
+  min-width: 0;
+  width: 100%;
+  overflow-wrap: anywhere;
+  padding: 28px;
+}
+
+.founder-photo-placeholder {
+  width: 100%;
+  min-width: 0;
+  min-height: 270px;
+  box-sizing: border-box;
+}
+
+@media (max-width: 850px) {
+  .founder-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .founder-photo-placeholder {
+    min-height: 190px;
+  }
+}
+/* END CIPHER LEADERSHIP LAYOUT FIX */
+
 /* CIPHER PERFORMANCE OPTIMISATIONS */
 
 html {
@@ -1128,6 +1368,81 @@ button, a {
   }
 }
 
+
+/* CIPHER MOBILE OVERFLOW REPAIR */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+.container,
+.contact-grid,
+.contact-details,
+.contact-form,
+.footer-grid,
+.footer-grid > div,
+.cta {
+  min-width: 0;
+}
+
+.contact-details a,
+.footer a,
+.footer p {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 650px) {
+  html, body {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .container {
+    width: min(90%, 100%);
+    margin-inline: auto;
+  }
+
+  .hero,
+  .contact-grid,
+  .footer-grid,
+  .estimator-layout,
+  .founder-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact-grid,
+  .footer-grid {
+    gap: 25px;
+  }
+
+  .contact-actions a {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .cta h2 {
+    font-size: clamp(26px, 7vw, 38px);
+    overflow-wrap: anywhere;
+  }
+
+  .footer {
+    overflow-wrap: anywhere;
+  }
+
+  .float-contact {
+    right: 10px;
+    bottom: 15px;
+  }
+}
+/* END CIPHER MOBILE OVERFLOW REPAIR */
+
 </style>
 </head>
 
@@ -1137,7 +1452,7 @@ button, a {
   <div class="container navbar">
     <a href="#home" class="logo"><img src="images/cipher-logo.jpg" alt="Cipher Technologies Group of Companies" decoding="async"></a>
 
-    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
 
     <nav class="nav-links" id="navLinks">
       <a href="#home">Home</a>
@@ -1150,7 +1465,10 @@ button, a {
       <a href="#ai-assistant">AI Assistant</a>
       <button id="themeToggle" class="theme-toggle" type="button">☀ Light Mode</button>
       <a href="#contact" class="nav-btn">Contact Us</a>
-    </nav>
+    <a href="#cost-estimator">Cost Estimator</a>
+<a href="#maintenance-plans">Maintenance Plans</a>
+<a href="#founder">Leadership</a>
+</nav>
   </div>
 </header>
 
@@ -1450,6 +1768,149 @@ button, a {
 
 
 
+
+
+<!-- CIPHER MAINTENANCE AND SUPPORT PLANS -->
+<section class="section dark-section" id="maintenance-plans">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">WE KEEP YOU RUNNING</span>
+      <h2>Maintenance &amp; <span class="gradient">Support Plans</span></h2>
+      <p>Keep your website updated, monitored and supported as your business grows.</p>
+    </div>
+
+    <div class="pricing-grid">
+
+    <article class="package-card">
+      <h3>Basic Care</h3>
+      <p class="price">UGX 50,000<span>/month</span></p>
+      <p>Indicative starting price</p>
+      <ul>
+        <li>Routine website health checks</li>
+<li>Basic security checks</li>
+<li>Minor content updates</li>
+<li>Technical assistance</li>
+<li>Monthly maintenance review</li>
+      </ul>
+      <a class="btn" href="https://wa.me/256752247115?text=Hello%20Cipher%20Technologies.%20I%20am%20interested%20in%20the%20Basic%20Care%20website%20maintenance%20plan%2C%20advertised%20at%20UGX%2050%2C000%20per%20month.%20Please%20explain%20the%20scope%20and%20provide%20a%20formal%20quotation." target="_blank" rel="noopener">
+        Request This Plan
+      </a>
+    </article>
+
+    <article class="package-card featured">
+      <h3>Business Care</h3>
+      <p class="price">UGX 120,000<span>/month</span></p>
+      <p>Indicative starting price</p>
+      <ul>
+        <li>Everything in Basic Care</li>
+<li>Scheduled website backups</li>
+<li>Software and plugin updates where applicable</li>
+<li>Performance checks</li>
+<li>More frequent technical assistance</li>
+      </ul>
+      <a class="btn" href="https://wa.me/256752247115?text=Hello%20Cipher%20Technologies.%20I%20am%20interested%20in%20the%20Business%20Care%20website%20maintenance%20plan%2C%20advertised%20at%20UGX%20120%2C000%20per%20month.%20Please%20explain%20the%20scope%20and%20provide%20a%20formal%20quotation." target="_blank" rel="noopener">
+        Request This Plan
+      </a>
+    </article>
+
+    <article class="package-card">
+      <h3>Premium Care</h3>
+      <p class="price">UGX 250,000<span>/month</span></p>
+      <p>Indicative starting price</p>
+      <ul>
+        <li>Everything in Business Care</li>
+<li>Priority support arrangements</li>
+<li>More frequent security reviews</li>
+<li>Advanced performance monitoring</li>
+<li>Maintenance and improvement consultations</li>
+      </ul>
+      <a class="btn" href="https://wa.me/256752247115?text=Hello%20Cipher%20Technologies.%20I%20am%20interested%20in%20the%20Premium%20Care%20website%20maintenance%20plan%2C%20advertised%20at%20UGX%20250%2C000%20per%20month.%20Please%20explain%20the%20scope%20and%20provide%20a%20formal%20quotation." target="_blank" rel="noopener">
+        Request This Plan
+      </a>
+    </article>
+
+    </div>
+
+    <p class="pricing-note">
+      Prices are indicative monthly starting estimates, not fixed offers.
+      Actual services, response arrangements, hosting, third-party costs
+      and final prices are agreed after consultation. No plan is activated
+      until its scope and terms are confirmed.
+    </p>
+
+    <div style="text-align:center;margin-top:28px">
+      <a href="#contact" class="btn">Discuss a Custom Support Plan</a>
+    </div>
+  </div>
+</section>
+
+<!-- CIPHER PROJECT COST ESTIMATOR -->
+<section class="section dark-section" id="cost-estimator">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">PLAN YOUR NEXT PROJECT</span>
+      <h2>Project Cost <span class="gradient">Estimator</span></h2>
+      <p>Explore an indicative budget for your project. Your final quotation will depend on consultation, requirements and agreed scope.</p>
+    </div>
+
+    <div class="estimator-layout">
+      <div class="estimator-panel">
+        <label for="estimate-service">What do you want us to build?</label>
+        <select id="estimate-service">
+          <option value="website" selected>Website development</option>
+          <option value="mobile">Mobile application</option>
+          <option value="ai">AI solution</option>
+          <option value="software">Business software</option>
+        </select>
+
+        <label for="estimate-level">Project complexity</label>
+        <select id="estimate-level">
+          <option value="basic">Basic</option>
+          <option value="standard" selected>Standard</option>
+          <option value="advanced">Advanced</option>
+        </select>
+
+        <h3>Additional features</h3>
+        <p class="estimator-hint">Select the features you may need. Responsive design is included in website estimates.</p>
+
+        <label class="estimate-option">
+          <input type="checkbox" value="responsive" checked disabled>
+          <span><strong>Responsive design</strong><small>Designed for phones, tablets and computers — included.</small></span>
+        </label>
+
+        <label class="estimate-option">
+          <input type="checkbox" class="estimate-extra" value="payment" checked>
+          <span><strong>Payment integration</strong><small>Online payment or supported payment workflow.</small></span>
+        </label>
+
+        <label class="estimate-option">
+          <input type="checkbox" class="estimate-extra" value="ai" checked>
+          <span><strong>AI integration</strong><small>AI-powered features or assistant integration.</small></span>
+        </label>
+
+        <label class="estimate-option">
+          <input type="checkbox" class="estimate-extra" value="admin" checked>
+          <span><strong>Admin dashboard</strong><small>A management area for authorized administrators.</small></span>
+        </label>
+
+        <p class="estimator-hint">These are planning estimates, not binding offers. Third-party service charges, hosting, subscriptions and other external costs may be separate.</p>
+      </div>
+
+      <div class="estimator-result">
+        <span class="eyebrow">YOUR INDICATIVE BUDGET</span>
+        <div id="estimate-price" class="estimate-price">UGX 1,650,000 – 3,100,000</div>
+        <p id="estimate-summary">Standard website with responsive design, payment integration, AI integration and an admin dashboard.</p>
+        <div class="estimate-divider"></div>
+        <p><strong>What happens next?</strong></p>
+        <p class="estimator-hint">Contact Cipher Technologies to discuss your requirements, confirm the scope and receive a formal quotation.</p>
+        <a href="#contact" class="btn">Request a Consultation →</a>
+        <button type="button" class="outline-btn estimate-whatsapp" id="estimate-whatsapp">Send My Estimate on WhatsApp</button>
+        <p class="estimate-disclaimer">Final pricing is confirmed only after consultation. No payment is requested by this calculator.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="section" id="process">
  <div class="container">
   <div class="section-heading">
@@ -1532,7 +1993,7 @@ button, a {
  <div class="container">
   <div class="section-heading">
    <span class="eyebrow">THE PERSON BEHIND CIPHER</span>
-   <h2>Meet the <span class="gradient">Founder</span></h2>
+   <h2>Meet Our <span class="gradient">Leadership</span></h2>
   </div>
   <div class="founder-layout">
    <div class="founder-photo-placeholder" aria-label="Founder photo to be added">
@@ -1554,6 +2015,25 @@ button, a {
     <p class="pricing-note">
      Official founder portrait will be added after the founder supplies
      an approved photograph.
+    </p>
+   </div>
+  </div>
+
+  <div class="founder-layout" style="margin-top:30px">
+   <div class="founder-photo-placeholder" aria-label="Co-Founder photo to be added">
+    SM
+   </div>
+   <div class="founder-card">
+    <span class="case-label">CO-FOUNDER</span>
+    <h2>Ssekyanzi Michael</h2>
+    <p><b>Role:</b> Co-Founder, Cipher Technologies</p>
+    <p>
+     Co-Founder of Cipher Technologies, contributing to the company's
+     vision, growth and commitment to developing meaningful technology.
+    </p>
+    <p class="pricing-note">
+     Official co-founder portrait will be added after an approved
+     photograph is supplied.
     </p>
    </div>
   </div>
@@ -1648,29 +2128,41 @@ button, a {
     </div>
 
     <details class="faq">
-      <summary>How do I order a website?</summary>
-      <p>Complete our project request form or contact Cipher Technologies to discuss your requirements.</p>
+      <summary>How do I get started with Cipher Technologies?</summary>
+      <p>Submit the project request form, send us an email inquiry, or contact us on WhatsApp. We can discuss your idea and prepare a quotation.</p>
     </details>
 
     <details class="faq">
-      <summary>How long does website development take?</summary>
-      <p>Delivery time depends on the size, features and complexity of your project. We will agree on a timeline before development.</p>
+      <summary>How much does a website or application cost?</summary>
+      <p>Pricing depends on the features, design, complexity and requirements of your project. Contact us with your budget and goals for a quotation.</p>
     </details>
 
     <details class="faq">
-      <summary>How much does a website cost?</summary>
-      <p>Prices depend on your requirements. Contact us for a quotation.</p>
+      <summary>How long will my project take?</summary>
+      <p>Timelines depend on the scope of work, required features and feedback during development. We will agree on an estimated delivery schedule before work begins.</p>
     </details>
 
     <details class="faq">
-      <summary>Do you offer support after delivery?</summary>
-      <p>Support arrangements will be agreed as part of your project package.</p>
+      <summary>Can I pay using Mobile Money?</summary>
+      <p>Payment methods and payment arrangements are confirmed during quotation and project discussions. Contact us to ask about available Mobile Money options.</p>
     </details>
 
     <details class="faq">
-      <summary>Can you build custom applications?</summary>
-      <p>Yes. We offer software, mobile application and custom digital solution development.</p>
+      <summary>Do you provide support after launch?</summary>
+      <p>Post-launch support and maintenance arrangements can be discussed and included in the agreed project scope.</p>
     </details>
+
+    <details class="faq">
+      <summary>Can I request changes during development?</summary>
+      <p>Yes. Project feedback and revisions can be discussed during development. The agreed quotation will define the project scope and revision arrangements.</p>
+    </details>
+
+    <details class="faq">
+      <summary>Do you build mobile apps, AI tools and business software?</summary>
+      <p>Yes. Contact us to discuss custom websites, mobile applications, AI solutions and business software.</p>
+    </details>
+
+    <p class="faq-cta"><a class="btn" href="#contact">Still have questions? Get a Free Consultation →</a></p>
   </div>
 </section>
 
@@ -1736,11 +2228,29 @@ button, a {
       </div>
 
       <form class="contact-form" id="contactForm">
-        <input type="text" placeholder="Your name" required>
-        <input type="email" placeholder="Your email" required>
-        <textarea rows="5" placeholder="Tell us about your project..." required></textarea>
-        <button class="btn" type="submit">Send Inquiry →</button>
-        <p id="contactMessage"></p>
+        <input type="text" name="name" placeholder="Your full name" required>
+        <input type="email" name="email" placeholder="Your email address" required>
+        <select name="service" required>
+          <option value="">What service do you need?</option>
+          <option>Website Development</option>
+          <option>Mobile Application</option>
+          <option>AI Development</option>
+          <option>Business Software</option>
+          <option>Other / Not Sure Yet</option>
+        </select>
+        <select name="budget" required>
+          <option value="">Your estimated budget</option>
+          <option>Below UGX 300,000</option>
+          <option>UGX 300,000 – 700,000</option>
+          <option>UGX 700,000 – 1,500,000</option>
+          <option>UGX 1,500,000 – 3,000,000</option>
+          <option>Above UGX 3,000,000</option>
+          <option>Not sure yet</option>
+        </select>
+        <textarea name="message" rows="4" placeholder="Briefly describe what you want to build..." required></textarea>
+        <button class="btn" type="submit">Prepare Email Inquiry →</button>
+        <p id="contactMessage" role="status" aria-live="polite"></p>
+        <p class="form-note">Your email app will open with your inquiry ready to send.</p>
       </form>
     </div>
   </div>
@@ -1797,6 +2307,8 @@ button, a {
   </div>
 </footer>
 
+<a href="#contact" class="consult-float">Free Consultation ↗</a>
+
 <a href="https://wa.me/256752247115" target="_blank" class="float-contact">WhatsApp Cipher ↗</a>
 
 <script>
@@ -1805,14 +2317,33 @@ button, a {
 const menuBtn = document.getElementById("menuBtn");
 const navLinks = document.getElementById("navLinks");
 
+function closeMobileMenu() {
+  navLinks.classList.remove("open");
+  menuBtn.textContent = "☰";
+  menuBtn.setAttribute("aria-expanded", "false");
+  menuBtn.setAttribute("aria-label", "Open menu");
+}
+
 menuBtn.addEventListener("click", () => {
-  navLinks.classList.toggle("open");
+  const isOpen = navLinks.classList.toggle("open");
+
+  menuBtn.textContent = isOpen ? "×" : "☰";
+  menuBtn.setAttribute("aria-expanded", String(isOpen));
+  menuBtn.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
 });
 
 document.querySelectorAll(".nav-links a").forEach(link => {
-  link.addEventListener("click", () => {
-    navLinks.classList.remove("open");
-  });
+  link.addEventListener("click", closeMobileMenu);
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeMobileMenu();
+});
+
+document.addEventListener("click", event => {
+  if (!navLinks.contains(event.target) && !menuBtn.contains(event.target)) {
+    closeMobileMenu();
+  }
 });
 
 // PRODUCT SEARCH AND FILTER
@@ -1893,19 +2424,32 @@ if (contactForm) {
   contactForm.addEventListener("submit", function(e) {
     e.preventDefault();
 
-    const fields = this.querySelectorAll("input, textarea");
+    const data = new FormData(this);
+    const name = data.get("name");
+    const email = data.get("email");
+    const service = data.get("service");
+    const budget = data.get("budget");
+    const details = data.get("message");
 
-    const message = `NEW CUSTOMER INQUIRY
-Name: ${fields[0]?.value || ""}
-Email: ${fields[1]?.value || ""}
+    const subject = encodeURIComponent("New Cipher Technologies Inquiry");
+    const body = encodeURIComponent(
+      `NEW CUSTOMER INQUIRY
+Name: ${name}
+Email: ${email}
+Service needed: ${service}
+Estimated budget: ${budget}
 
-Message:
-${fields[2]?.value || ""}`;
-
-    sendToCipher(message);
+Project details:
+${details}`
+    );
 
     const output = document.getElementById("contactMessage");
-    if (output) output.textContent = "WhatsApp is opening with your inquiry.";
+    if (output) {
+      output.textContent = "Your email app should open now. Please review and send your inquiry.";
+    }
+
+    window.location.href =
+      `mailto:ciphertechnologies.co.ac.uq1@gmail.com?subject=${subject}&body=${body}`;
   });
 }
 
@@ -1996,6 +2540,112 @@ if (aiForm) {
     }
   });
 }
+
+
+
+// CIPHER PROJECT COST ESTIMATOR
+(function () {
+  const service = document.getElementById("estimate-service");
+  const level = document.getElementById("estimate-level");
+  const price = document.getElementById("estimate-price");
+  const summary = document.getElementById("estimate-summary");
+  const whatsapp = document.getElementById("estimate-whatsapp");
+
+  if (!service || !level || !price || !summary || !whatsapp) return;
+
+  // Indicative UGX ranges. These are planning assumptions, not fixed prices.
+  const base = {
+    website: { basic:[450000,750000], standard:[950000,1500000], advanced:[2000000,3500000] },
+    mobile: { basic:[1500000,2500000], standard:[3000000,5500000], advanced:[6000000,10000000] },
+    ai: { basic:[1000000,1800000], standard:[2500000,4500000], advanced:[5000000,9000000] },
+    software: { basic:[1200000,2200000], standard:[2800000,5000000], advanced:[5500000,9500000] }
+  };
+
+  const extras = {
+    payment:[150000,350000],
+    ai:[250000,600000],
+    admin:[300000,700000]
+  };
+
+  const serviceNames = {
+    website:"Website development",
+    mobile:"Mobile application",
+    ai:"AI solution",
+    software:"Business software"
+  };
+
+  const levelNames = {
+    basic:"Basic",
+    standard:"Standard",
+    advanced:"Advanced"
+  };
+
+  function formatUGX(value) {
+    return "UGX " + Math.round(value).toLocaleString("en-US");
+  }
+
+  function selectedFeatures() {
+    return Array.from(document.querySelectorAll(".estimate-extra:checked"))
+      .map(input => input.value);
+  }
+
+  function calculate() {
+    const chosenService = service.value;
+    const chosenLevel = level.value;
+    const selected = selectedFeatures();
+    let low = base[chosenService][chosenLevel][0];
+    let high = base[chosenService][chosenLevel][1];
+
+    selected.forEach(feature => {
+      if (extras[feature]) {
+        low += extras[feature][0];
+        high += extras[feature][1];
+      }
+    });
+
+    price.textContent = formatUGX(low) + " – " + formatUGX(high);
+
+    const names = [];
+    if (chosenService === "website") names.push("responsive design included");
+    selected.forEach(feature => {
+      names.push({
+        payment:"payment integration",
+        ai:"AI integration",
+        admin:"admin dashboard"
+      }[feature]);
+    });
+
+    summary.textContent =
+      levelNames[chosenLevel] + " " + serviceNames[chosenService].toLowerCase() +
+      (names.length ? " with " + names.join(", ") : " with selected core requirements") + ".";
+
+    return {
+      service:serviceNames[chosenService],
+      level:levelNames[chosenLevel],
+      features:names,
+      range:formatUGX(low) + " – " + formatUGX(high)
+    };
+  }
+
+  [service, level].forEach(el => el.addEventListener("change", calculate));
+  document.querySelectorAll(".estimate-extra").forEach(el =>
+    el.addEventListener("change", calculate)
+  );
+
+  whatsapp.addEventListener("click", function () {
+    const result = calculate();
+    const message =
+      "Hello Cipher Technologies. I used the website project cost estimator.\\n\\n" +
+      "Service: " + result.service + "\\n" +
+      "Complexity: " + result.level + "\\n" +
+      "Features: " + (result.features.join(", ") || "Core requirements") + "\\n" +
+      "Indicative estimate: " + result.range + "\\n\\n" +
+      "I would like to discuss my requirements and receive a formal quotation.";
+    window.open("https://wa.me/256752247115?text=" + encodeURIComponent(message), "_blank");
+  });
+
+  calculate();
+})();
 
 </script>
 
