@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#050914">
-<link rel="icon" type="image/jpeg" href="images/cipher-logo.jpg">
+<link rel="icon" type="image/png" href="images/favicon.png">
 
 <title>Cipher Technologies | Building Tomorrow's Technology Today</title>
 
@@ -1443,6 +1443,31 @@ button, a {
 }
 /* END CIPHER MOBILE OVERFLOW REPAIR */
 
+
+/* CIPHER BRAND LOGO */
+.logo {
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  flex-shrink:0;
+}
+.logo img.logo-mark {
+  width:auto;
+  height:45px;
+  object-fit:contain;
+}
+.logo img.logo-word {
+  width:145px;
+  height:auto;
+  max-height:35px;
+  object-fit:contain;
+}
+@media(max-width:650px) {
+  .logo { gap:7px; }
+  .logo img.logo-mark { height:37px; }
+  .logo img.logo-word { width:112px; }
+}
+
 </style>
   <!-- CIPHER PREMIUM VISUAL UPGRADE -->
 
@@ -1477,7 +1502,8 @@ body {
   position: absolute;
   inset: 0;
   z-index: -1;
-  pointer-events: none;
+  pointer-events: auto;
+  cursor: pointer;
   opacity: .20;
   background-image:
     linear-gradient(rgba(72,213,255,.12) 1px,transparent 1px),
@@ -1527,7 +1553,8 @@ body {
   content: "";
   position: absolute;
   inset: 0;
-  pointer-events: none;
+  pointer-events: auto;
+  cursor: pointer;
   background: linear-gradient(135deg,transparent 35%,rgba(72,213,255,.12),transparent 70%);
 }
 .btn,.nav-btn {
@@ -2050,13 +2077,64 @@ h1,h2,h3 { letter-spacing:-.045em; }
 }
 </style>
 
+
+<style id="cipher-compact-layout-v1">
+/* CIPHER COMPACT LAYOUT V1 */
+.hero {
+  min-height:560px;
+  padding:45px 4%;
+  gap:24px;
+}
+.hero-visual {
+  height:320px;
+}
+.section {
+  padding:42px 0;
+}
+.section-heading {
+  margin-bottom:24px;
+}
+.grid {
+  gap:16px;
+}
+.card,.product-card,.package-card,.portfolio-card,
+.step,.testimonial,.why-item,.faq {
+  padding:18px;
+}
+.hero:before,
+.product-image:after,
+.portfolio-image:after {
+  pointer-events:none;
+  cursor:default;
+}
+@media(max-width:750px) {
+  .hero {
+    min-height:auto;
+    padding:42px 18px 25px;
+    gap:12px;
+  }
+  .hero-visual {
+    height:240px;
+  }
+  .section {
+    padding:34px 0;
+  }
+  .section-heading {
+    margin-bottom:18px;
+  }
+  .grid {
+    gap:12px;
+  }
+}
+</style>
+
 </head>
 
 <body>
 
 <header class="header">
   <div class="container navbar">
-    <a href="#home" class="logo"><img src="images/cipher-logo.jpg" alt="Cipher Technologies Group of Companies" decoding="async"></a>
+    <a href="#home" class="logo"><img class="logo-mark" src="images/cipher-mark.png" alt="" decoding="async"><img class="logo-word" src="images/cipher-word.png" alt="Cipher Technologies"></a>
 
     <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
 
@@ -2880,7 +2958,7 @@ h1,h2,h3 { letter-spacing:-.045em; }
   <div class="container">
     <div class="footer-grid">
       <div>
-        <a href="#home" class="logo"><img src="images/cipher-logo.jpg" alt="Cipher Technologies Group of Companies" loading="lazy" decoding="async"></a>
+        <a href="#home" class="logo"><img class="logo-mark" src="images/cipher-mark.png" alt="" loading="lazy" decoding="async"><img class="logo-word" src="images/cipher-word.png" alt="Cipher Technologies" loading="lazy" decoding="async"></a>
         <p>Building Tomorrow's Technology Today.</p>
         <p>Innovation. Technology. Possibilities.</p>
       </div>
