@@ -2128,7 +2128,314 @@ h1,h2,h3 { letter-spacing:-.045em; }
 }
 </style>
 
-</head>
+
+<style id="cipher-compact-layout-v2">
+/* CIPHER COMPACT LAYOUT V2 */
+.grid {
+  gap:14px;
+}
+.card {
+  padding:17px;
+}
+.card-icon {
+  margin-bottom:8px;
+}
+.card h3 {
+  margin-bottom:6px;
+}
+.product-image {
+  height:125px;
+  font-size:48px;
+}
+.product-info {
+  padding:15px;
+}
+.product-info p {
+  line-height:1.5;
+  min-height:0;
+}
+.product-info h3 {
+  font-size:18px;
+  margin:7px 0;
+}
+.product-price {
+  margin:10px 0 6px;
+}
+.status {
+  margin-bottom:8px;
+}
+@media(max-width:650px) {
+  .grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+  }
+  .card {
+    padding:13px;
+  }
+  .card-icon {
+    width:42px;
+    height:42px;
+    font-size:20px;
+  }
+  .card h3 {
+    font-size:14px;
+  }
+  .card p {
+    font-size:11px;
+  }
+  .product-image {
+    height:105px;
+    font-size:40px;
+  }
+  .product-info {
+    padding:11px;
+  }
+  .product-info h3 {
+    font-size:15px;
+  }
+  .product-info p {
+    font-size:11px;
+  }
+  .product-info .btn {
+    padding:9px 7px;
+    font-size:11px;
+  }
+}
+</style>
+\n
+<style id="cipher-compact-layout-v3">
+/* CIPHER COMPACT LAYOUT V3 */
+
+/* Website packages */
+.package-card {
+  padding:19px;
+}
+.package-card h3 {
+  font-size:19px;
+  margin:7px 0;
+}
+.package-card p {
+  font-size:12px;
+  line-height:1.5;
+  min-height:0;
+}
+.package-card .price {
+  font-size:21px;
+  margin:9px 0;
+}
+.package-card ul {
+  margin:10px 0;
+}
+.package-card li {
+  padding:7px 0;
+  font-size:12px;
+}
+.package-card .btn {
+  margin-top:9px;
+}
+
+/* Customer process */
+.steps {
+  gap:12px;
+}
+.step {
+  padding:17px 12px;
+}
+.step-number {
+  width:43px;
+  height:43px;
+  margin:0 auto 10px;
+  border-radius:12px;
+  font-size:14px;
+}
+.step h3 {
+  margin-bottom:6px;
+  font-size:16px;
+}
+.step p {
+  font-size:11px;
+  line-height:1.5;
+}
+
+/* Testimonials */
+.testimonial {
+  padding:16px;
+}
+.testimonial h4 {
+  margin-top:9px;
+}
+
+/* FAQ */
+.faq {
+  margin:7px auto;
+  padding:12px 15px;
+}
+.faq p {
+  padding-top:7px;
+  line-height:1.5;
+}
+
+/* Mobile refinements */
+@media(max-width:650px) {
+  .package-card {
+    padding:13px;
+  }
+  .package-card h3 {
+    font-size:16px;
+  }
+  .package-card p,
+  .package-card li {
+    font-size:11px;
+  }
+  .package-card .price {
+    font-size:18px;
+  }
+  .package-card .btn {
+    padding:9px 6px;
+    font-size:11px;
+  }
+  .step {
+    padding:13px 10px;
+  }
+  .step-number {
+    width:38px;
+    height:38px;
+    margin-bottom:8px;
+  }
+  .step h3 {
+    font-size:14px;
+  }
+  .step p {
+    font-size:10px;
+  }
+  .testimonial {
+    padding:13px;
+  }
+  .faq {
+    padding:11px;
+  }
+}
+</style>
+
+
+<style id="cipher-compact-layout-v4">
+/* CIPHER COMPACT LAYOUT V4 */
+
+.why-grid {
+  gap:12px;
+}
+
+.why-item {
+  padding:15px;
+}
+
+.why-item span {
+  font-size:23px;
+}
+
+.why-item h3 {
+  margin:6px 0;
+  font-size:15px;
+}
+
+.why-item p {
+  font-size:11px;
+  line-height:1.5;
+}
+
+@media(max-width:650px) {
+  .why-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+  }
+
+  .why-item {
+    padding:12px 9px;
+  }
+
+  .why-item span {
+    font-size:20px;
+  }
+
+  .why-item h3 {
+    font-size:13px;
+  }
+
+  .why-item p {
+    font-size:10px;
+  }
+}
+</style>
+
+
+<style id="cipher-compact-layout-v5">
+/* CIPHER COMPACT LAYOUT V5 */
+.section {
+  padding-top:26px;
+  padding-bottom:26px;
+}
+.section-heading {
+  margin-bottom:16px;
+}
+.section-heading h2 {
+  font-size:clamp(24px,3.5vw,36px);
+  margin:6px 0;
+}
+.section-heading p {
+  font-size:12px;
+  line-height:1.5;
+}
+.eyebrow {
+  margin-bottom:5px;
+}
+.shop-tools {
+  margin-bottom:16px;
+  gap:9px;
+}
+@media(max-width:650px) {
+  .section {
+    padding-top:21px;
+    padding-bottom:21px;
+  }
+  .section-heading {
+    margin-bottom:13px;
+  }
+  .section-heading h2 {
+    font-size:25px;
+  }
+  .section-heading p {
+    font-size:11px;
+  }
+}
+</style>
+
+
+<style id="cipher-single-line-cta">
+/* CIPHER SINGLE-LINE CTA V1 */
+#order .eyebrow,
+#order-section .eyebrow {
+  white-space:nowrap;
+  display:inline-block;
+  font-size:clamp(9px,2.5vw,15px);
+  letter-spacing:2px;
+  padding:10px 13px;
+  max-width:100%;
+  box-sizing:border-box;
+}
+</style>
+\n
+<style id="cipher-single-line-cta-v2">
+/* CIPHER SINGLE-LINE CTA V2 */
+#order .section-heading > .eyebrow {
+  display:inline-block;
+  white-space:nowrap !important;
+  font-size:clamp(8px,2.2vw,12px);
+  letter-spacing:clamp(1px,0.4vw,2px);
+  padding:9px 10px;
+  max-width:none;
+}
+</style>
+\n</head>
 
 <body>
 

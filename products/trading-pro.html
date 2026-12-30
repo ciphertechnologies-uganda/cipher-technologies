@@ -6,67 +6,135 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Trading Pro | Cipher Technologies</title>
 <meta name="description" content="Discover Trading Pro, a financial technology project by Cipher Technologies.">
+<link rel="icon" type="image/png" href="../images/favicon.png">
+<meta name="theme-color" content="#050914">
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 :root {
-  --bg:#07111f;
-  --panel:#102239;
-  --text:#f4f8ff;
-  --muted:#a8b8cc;
-  --blue:#168cff;
-  --cyan:#39d5ff;
-  --gold:#e6bd63;
+  --bg:#050914; --panel:#0b1425; --panel2:#101e33; --blue:#168cff; --cyan:#54e3ff;
+  --text:#f4f7ff; --muted:#a3b0c5; --border:#1c304c; --header:rgba(3,8,19,.92);
+  --glow:#102e55; --gold:#e6bd63;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif;line-height:1.7}
-header{display:flex;justify-content:space-between;align-items:center;padding:20px 7%;border-bottom:1px solid #ffffff18}
-.logo{color:var(--cyan);font-size:22px;font-weight:bold}
-nav a{color:var(--text);text-decoration:none;margin-left:22px;font-size:14px}
-.hero{min-height:75vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:90px 8%;background:radial-gradient(circle at center,#173d60 0%,#07111f 65%)}
-.tag{color:var(--gold);border:1px solid #e6bd6355;border-radius:30px;padding:7px 18px;font-size:12px;letter-spacing:2px}
-h1{font-size:clamp(42px,8vw,82px);line-height:1.1;margin:25px 0}
-h1 span{color:var(--cyan)}
-.hero p{max-width:680px;color:var(--muted);font-size:18px}
-.buttons{display:flex;gap:15px;flex-wrap:wrap;justify-content:center;margin-top:32px}
-.btn{display:inline-block;padding:13px 25px;border-radius:7px;text-decoration:none;font-weight:bold}
-.primary{background:var(--blue);color:white}
-.secondary{border:1px solid var(--cyan);color:var(--cyan)}
-section{padding:75px 8%}
-.section-title{text-align:center;margin-bottom:40px}
-.section-title h2{font-size:34px}
-.section-title p{color:var(--muted);margin-top:8px}
-.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-.card{background:var(--panel);border:1px solid #ffffff12;border-radius:12px;padding:25px}
-.symbol{font-size:30px;color:var(--cyan)}
-.card h3{margin:12px 0}
-.card p{color:var(--muted);font-size:14px}
-.about{max-width:850px;margin:auto;text-align:center}
-.about p{color:var(--muted);margin-top:15px}
-.status{text-align:center;background:linear-gradient(120deg,#102c49,#0b192a);border:1px solid #39d5ff33;border-radius:15px;padding:35px}
-.status h2{color:var(--cyan);margin-bottom:10px}
-.notice{font-size:13px;color:var(--muted);margin-top:18px}
-footer{text-align:center;padding:30px;border-top:1px solid #ffffff18;color:var(--muted)}
-@media(max-width:600px){
-header{padding:16px 5%;flex-direction:column;gap:12px}
-nav a{margin:0 8px}
-section{padding:55px 6%}
+body.light-theme {
+  --bg:#f2f6fc; --panel:#fff; --panel2:#e6effb; --cyan:#075fb8; --text:#10213b;
+  --muted:#52647c; --border:#d3dfed; --header:rgba(242,246,252,.95);
+  --glow:#d5eaff; --gold:#7a5608;
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+body { background:var(--bg); color:var(--text); font-family:'Inter',system-ui,sans-serif; line-height:1.7; }
+h1,h2,h3,.btn,.tag { font-family:'Space Grotesk',system-ui,sans-serif; }
+h1,h2,h3 { letter-spacing:-.04em; }
+a { color:inherit; text-decoration:none; }
+.header { position:sticky; top:0; z-index:100; background:var(--header); border-bottom:1px solid var(--border); }
+.navbar { position:relative; width:90%; max-width:1200px; margin:auto; min-height:75px; display:flex; justify-content:space-between; align-items:center; }
+.logo img { display:block; width:155px; height:65px; object-fit:contain; border-radius:5px; }
+.nav-links { display:flex; gap:25px; align-items:center; }
+.nav-links a { color:var(--muted); font-size:13px; white-space:nowrap; }
+.nav-links a:hover { color:var(--cyan); }
+.nav-links a.nav-btn { background:linear-gradient(120deg,#0875ed,#22b8ff); color:#fff; font-weight:700; padding:11px 21px; border-radius:9px; text-align:center; }
+.theme-toggle { background:transparent; color:var(--cyan); border:1px solid var(--blue); padding:9px 12px; border-radius:6px; cursor:pointer; font:700 12px 'Inter',sans-serif; white-space:nowrap; }
+.menu-btn { display:none; background:none; border:0; color:var(--text); font-size:30px; line-height:1; padding:8px; cursor:pointer; }
+section { padding:75px max(5%, calc((100% - 1200px) / 2)); scroll-margin-top:75px; }
+.hero { text-align:center; padding-top:80px; padding-bottom:80px; background:radial-gradient(ellipse at 50% 40%,var(--glow),transparent 65%); }
+.tag { display:inline-block; color:var(--cyan); border:1px solid var(--border); background:var(--panel); border-radius:30px; padding:9px 18px; font-size:11px; font-weight:700; letter-spacing:2px; }
+h1 { font-size:clamp(38px,7vw,70px); line-height:1.12; margin:25px 0; }
+h1 span { color:var(--blue); }
+.hero p { max-width:640px; margin:auto; color:var(--muted); }
+.buttons { display:flex; gap:14px; flex-wrap:wrap; justify-content:center; margin-top:30px; }
+.btn { display:inline-block; padding:13px 23px; border-radius:9px; font-size:14px; font-weight:700; }
+.primary { background:linear-gradient(120deg,#0875ed,#22b8ff); color:#fff; }
+.secondary { border:1px solid var(--blue); color:var(--cyan); }
+.section-title { text-align:center; margin-bottom:35px; }
+.section-title h2 { font-size:clamp(28px,4vw,40px); line-height:1.2; }
+.section-title p { color:var(--muted); margin-top:10px; }
+.features { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:18px; padding:25px; }
+.symbol { font-size:26px; color:var(--cyan); }
+.card h3 { font-size:18px; line-height:1.35; margin:10px 0; }
+.card p { color:var(--muted); font-size:13px; }
+.about { max-width:780px; margin:auto; text-align:center; }
+.about p { color:var(--muted); }
+.status { max-width:850px; margin:auto; text-align:center; background:var(--panel); border:1px solid var(--border); border-radius:20px; padding:35px 25px; }
+.status h2 { color:var(--cyan); margin-bottom:12px; }
+.status p { color:var(--muted); }
+.status .notice { color:var(--gold); font-size:13px; margin-top:18px; }
+footer { text-align:center; padding:35px 20px; border-top:1px solid var(--border); color:var(--muted); font-size:12px; }
+@media (max-width:900px) { .features { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:860px) {
+  .menu-btn { display:block; }
+  .nav-links { display:none; position:absolute; top:100%; right:0; width:min(280px,100%); flex-direction:column; align-items:stretch; gap:14px; padding:18px; background:var(--panel); border:1px solid var(--border); border-radius:0 0 14px 14px; }
+  .nav-links.open { display:flex; }
+}
+@media (max-width:650px) {
+  .logo img { width:125px; height:55px; }
+  section { padding-top:50px; padding-bottom:50px; }
+  .features { gap:12px; }
+  .card { padding:16px 14px; }
+  .card h3 { font-size:15px; }
+  .card p { font-size:11.5px; }
 }
 </style>
+<style id="cipher-logo">
+.logo { display:inline-flex; align-items:center; gap:10px; flex-shrink:0; }
+.logo img.logo-mark { width:auto; height:46px; border-radius:0; }
+.logo img.logo-word { width:auto; height:15px; border-radius:0; filter:none; }
+body.light-theme .logo img.logo-word { filter:brightness(0.15); }
+.core img.core-logo { width:165px; height:auto; }
+@media (max-width:650px) {
+  .logo img.logo-mark { height:40px; }
+  .logo img.logo-word { height:13px; }
+  .hero-visual .core img.core-logo { width:90px; }
+}
+</style>
+
+<style id="cipher-action-bar">
+.action-bar { display:none; }
+@media (max-width:650px) {
+  .action-bar {
+    display:grid; grid-template-columns:1fr 1fr 1.3fr; gap:8px;
+    position:fixed; left:0; right:0; bottom:0; z-index:900;
+    padding:9px 10px calc(9px + env(safe-area-inset-bottom));
+    background:var(--panel); border-top:1px solid var(--border);
+    box-shadow:0 -6px 20px rgba(0,0,0,.25);
+  }
+  .action-bar a {
+    display:flex; align-items:center; justify-content:center; min-height:46px;
+    border:1px solid var(--border); border-radius:12px;
+    color:inherit; font-size:13px; font-weight:700; white-space:nowrap;
+  }
+  .action-bar a.wa { background:#137a3f; border-color:#137a3f; color:#fff; }
+  .action-bar a.quote { background:linear-gradient(120deg,#0875ed,#22b8ff); border:0; color:#fff; }
+  .float-contact { display:none; }
+  body { padding-bottom:calc(66px + env(safe-area-inset-bottom)); }
+  .footer { padding-bottom:25px; }
+  /* stay out of the way while someone is typing */
+  body:has(input:not([type=checkbox]):focus, textarea:focus) .action-bar { display:none; }
+}
+</style>
+
 </head>
 <body>
 
-<header>
-<div class="logo">TRADING PRO</div>
-<nav>
-<a href="../index.html">Home</a>
-<a href="#features">Overview</a>
-<a href="#about">About</a>
-</nav>
+<header class="header">
+  <div class="navbar">
+    <a href="../index.html" class="logo"><img class="logo-mark" src="../images/cipher-mark.png" alt=""><img class="logo-word" src="../images/cipher-word.png" alt="Cipher Technologies"></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#services">Services</a>
+      <a href="../index.html#products">Products</a>
+      <a href="../index.html#websites">Pricing</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact" class="nav-btn">Contact</a>
+      <button id="themeToggle" class="theme-toggle" type="button">☀ Light Mode</button>
+    </nav>
+  </div>
 </header>
 
 <main>
 <section class="hero">
-<span class="tag">A CIPHER TECHNOLOGIES INNOVATION</span>
+<span class="tag">TRADING PRO · BY CIPHER TECHNOLOGIES</span>
 <h1>Technology for <span>Smarter Markets</span></h1>
 <p>
 Introducing Trading Pro, our financial technology project.
@@ -151,5 +219,40 @@ offer investment advice or promise financial returns.
 <p>© 2026 Cipher Technologies. All rights reserved.</p>
 </footer>
 
+<nav class="action-bar" aria-label="Quick contact">
+  <a class="wa" href="https://wa.me/256752247115" target="_blank" rel="noopener">WhatsApp</a>
+  <a href="tel:+256752247115">Call</a>
+  <a class="quote" href="../index.html#contact">Get a Quote</a>
+</nav>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+function setMenu(open) {
+  navLinks.classList.toggle("open", open);
+  menuBtn.textContent = open ? "×" : "☰";
+  menuBtn.setAttribute("aria-expanded", String(open));
+}
+menuBtn.addEventListener("click", () => setMenu(!navLinks.classList.contains("open")));
+document.addEventListener("click", event => {
+  if (!navLinks.contains(event.target) && !menuBtn.contains(event.target)) setMenu(false);
+});
+document.addEventListener("keydown", event => { if (event.key === "Escape") setMenu(false); });
+
+// Same light/dark choice as the home page
+const themeToggle = document.getElementById("themeToggle");
+function setTheme(light) {
+  document.body.classList.toggle("light-theme", light);
+  themeToggle.textContent = light ? "🌙 Dark Mode" : "☀ Light Mode";
+}
+let saved = null;
+try { saved = localStorage.getItem("cipher-theme"); } catch (e) {}
+setTheme(saved === "light");
+themeToggle.addEventListener("click", () => {
+  const light = !document.body.classList.contains("light-theme");
+  setTheme(light);
+  try { localStorage.setItem("cipher-theme", light ? "light" : "dark"); } catch (e) {}
+});
+</script>
 </body>
 </html>
